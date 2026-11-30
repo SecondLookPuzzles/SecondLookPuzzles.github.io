@@ -245,6 +245,9 @@ html { scroll-behavior: smooth; }
 .step-grid { flex: 0 0 auto; }
 .pair { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .pair .arrow { font-size: 1.4rem; color: var(--muted); }
+/* An arrow stays with the board it points to, so a wrapped row never ends on an arrow. */
+.pair .next { display: flex; align-items: center; gap: 12px; flex: none; }
+.pair .next svg.pz { flex: none; max-width: none; }
 
 @media print {
   header.site, footer.site, .btn-row, .tools, .js-print, .toc, .game-filter, .breadcrumb { display: none; }

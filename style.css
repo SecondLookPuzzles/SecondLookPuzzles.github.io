@@ -61,7 +61,7 @@ nav a:hover { border-bottom-color: var(--highlight); color: var(--ink); }
    site name; on wider screens they sit to the right of it. The site name is the way home. */
 header.site nav ul { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
 header.site nav a {
-  display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 10px;
+  display: flex; align-items: flex-end; justify-content: center; min-height: 44px; padding: 8px 10px;
   font-size: 1rem; text-align: center; line-height: 1.2;
   color: var(--ink); text-decoration: none; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
 }
@@ -115,7 +115,8 @@ h3 { font-size: 1.1rem; margin: 1.4rem 0 0.4rem; }
 /* A release of free puzzles: always one row of three, even on a phone */
 .release { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); margin: 0.4rem 0 1.6rem; }
 .release .card { padding: clamp(8px, 2vw, 14px); }
-.release .card h3 { font-size: clamp(0.85rem, 2.6vw, 1.05rem); margin: 0; overflow-wrap: anywhere; }
+.release .card h3 { font-size: clamp(0.85rem, 2.6vw, 1.05rem); margin: 0; overflow-wrap: anywhere;  flex: 1; display: flex; align-items: flex-end; }
+.release .card { display: flex; flex-direction: column; }
 .release .card p { font-size: clamp(0.8rem, 2.4vw, 0.95rem); }
 .release .thumb { aspect-ratio: 1 / 1; margin-bottom: 6px; }
 
@@ -185,6 +186,7 @@ svg.pz { display: block; max-width: 100%; height: auto; margin: 12px 0; }
 .pz .pz-num { fill: var(--ink); }
 .pz .pz-new { fill: var(--highlight); }
 .pz .pz-muted { fill: var(--muted); font-weight: 400; }
+.pz .pz-cross { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
 .pz .pz-cell { fill: var(--soft); }
 .pz .pz-hl { fill: var(--mark); }
 .pz .pz-ring-ink { fill: none; stroke: var(--ink); stroke-width: 2.2; }
@@ -226,7 +228,8 @@ html { scroll-behavior: smooth; }
 .toc { background: var(--card); border: 1px solid var(--line); border-bottom: 4px solid var(--line); border-radius: 2px; padding: 14px 18px 8px; margin: 1.5rem 0; }
 .toc h2 { font-family: var(--type); font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 .toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0 20px; }
-.toc li a { display: block; padding: 9px 0; min-height: 44px; border-bottom: 1px dotted var(--rule); text-decoration: none; color: var(--link); font-weight: 600; }
+.toc li { display: flex; }
+.toc li a { flex: 1; display: flex; align-items: flex-end; padding: 9px 0; min-height: 44px; border-bottom: 1px dotted var(--rule); text-decoration: none; color: var(--link); font-weight: 600; }
 .toc li a:hover { color: var(--highlight); }
 .to-top { margin: 0.8rem 0 0; font-size: 0.95rem; }
 
@@ -254,3 +257,8 @@ html { scroll-behavior: smooth; }
   :root { color-scheme: light; --bg: #fff; --card: #fff; --soft: #fff; --ink: #000; --line: #999; --mark: #ddd; --grain: none; }
   body { background-image: none; }
 }
+
+/* Tables in guides scroll sideways on a phone instead of widening the page */
+table { display: block; overflow-x: auto; border-collapse: collapse; margin: 16px 0; font-variant-numeric: tabular-nums; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; white-space: nowrap; }
+th { background: var(--card); }

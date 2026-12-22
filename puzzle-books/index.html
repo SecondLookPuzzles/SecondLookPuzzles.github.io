@@ -51,23 +51,55 @@
 
 
 <main><div class="wrap">
-  <h1>Logic puzzle books</h1>
+  <h1 class="visually-hidden">Logic puzzle books</h1>
   
-  <nav class="game-filter" aria-label="Show books for">
-    <div class="game-tabs">
-      <a href="#all" data-game="all">All</a>
-      <a href="#mix" data-game="mix">Mixed</a>
-      <a href="#queens" data-game="queens">Queens</a>
-      <a href="#binairo" data-game="binairo">Binairo</a>
-      <a href="#sudoku" data-game="sudoku">Sudoku</a>
-      <a href="#hashi" data-game="hashi">Hashi</a>
-      <a href="#futoshiki" data-game="futoshiki">Futoshiki</a>
-      <a href="#minesweeper" data-game="minesweeper">Minesweeper</a>
-      <a href="#shikaku" data-game="shikaku">Shikaku</a>
-      <a href="#slitherlink" data-game="slitherlink">Slitherlink</a>
-      <a href="#kakuro" data-game="kakuro">Kakuro</a>
-    </div>
+  <nav class="toc filter" aria-labelledby="toc-title">
+    <h2 id="toc-title">Show books for</h2>
+    <details open>
+      <summary>Show books for: <span>All</span></summary>
+      <ul>
+        <li><a href="#all" data-game="all">All</a></li>
+        <li><a href="#mix" data-game="mix">Mixed</a></li>
+        <li><a href="#binairo" data-game="binairo">Binairo (Takuzu)</a></li>
+        <li><a href="#futoshiki" data-game="futoshiki">Futoshiki</a></li>
+        <li><a href="#hashi" data-game="hashi">Hashi (Bridges)</a></li>
+        <li><a href="#kakuro" data-game="kakuro">Kakuro (Cross Sums)</a></li>
+        <li><a href="#minesweeper" data-game="minesweeper">Minesweeper</a></li>
+        <li><a href="#queens" data-game="queens">Queens</a></li>
+        <li><a href="#shikaku" data-game="shikaku">Shikaku</a></li>
+        <li><a href="#slitherlink" data-game="slitherlink">Slitherlink</a></li>
+        <li><a href="#sudoku" data-game="sudoku">Sudoku</a></li>
+      </ul>
+    </details>
   </nav>
+  <script>
+  // Picking a game shows only its section, without scrolling.
+  // Without JavaScript the list stays open and its links jump to the game.
+  (() => {
+    const box = document.querySelector(".filter details");
+    const picked = box.querySelector("summary span");
+    const links = [...box.querySelectorAll("[data-game]")];
+    const phone = matchMedia("(max-width: 640px)"); // same width as in style.css
+    const fold = () => { box.open = !phone.matches; };
+    fold();
+    phone.addEventListener("change", fold);
+    function show(game) {
+      const sections = [...document.querySelectorAll("section[aria-labelledby]")];
+      if (!sections.some(s => s.getAttribute("aria-labelledby") === game)) game = "all";
+      sections.forEach(s => s.hidden = game !== "all" && s.getAttribute("aria-labelledby") !== game);
+      links.forEach(a => a.setAttribute("aria-current", a.dataset.game === game));
+      picked.textContent = links.find(a => a.dataset.game === game).textContent;
+      history.replaceState(null, "", game === "all" ? location.pathname : "#" + game);
+    }
+    links.forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      show(a.dataset.game);
+      if (phone.matches) { fold(); box.querySelector("summary").focus(); }
+    }));
+    addEventListener("DOMContentLoaded", () => show(location.hash.slice(1)));
+  })();
+  </script>
+
   
 
   <section aria-labelledby="mix">
@@ -96,70 +128,6 @@
           <a href="https://www.amazon.se/dp/B0HMM5FBZS" data-store="se" hidden>Amazon.se</a>
           <a href="https://www.amazon.com.au/dp/B0HMM5FBZS" data-store="au" hidden>Amazon.com.au</a>
           <a href="https://www.amazon.co.jp/dp/B0HMM5FBZS" data-store="jp" hidden>Amazon.co.jp</a>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  </div>
-  </section>
-  
-
-  <section aria-labelledby="queens">
-  <h2 id="queens">Queens puzzle books</h2>
-  <p class="rules"><a href="/guides/queens/">How to play Queens</a></p>
-  <div class="book-grid">
-  <div class="card book" id="queens-volume-1">
-    <img class="cover" src="/books/queens-volume-1.jpg" alt="Cover of Queens Puzzle Book, Volume 1">
-    <div class="book-body" data-amazon>
-      <h3 class="book-title">Queens Puzzle Book, Volume 1</h3>
-      <p class="book-meta">275 puzzles &middot; Easy to hard &middot; 5×5 to 12×12 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
-      <div class="book-buy">
-        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HHGGLR2P">View on Amazon</a>
-        <a class="btn alt" href="/puzzles/queens/sample-queens-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
-        <span class="book-stores">Other stores:
-          <a href="https://www.amazon.com/dp/B0HHGGLR2P" data-store="us" hidden>Amazon.com</a>
-          <a href="https://www.amazon.ca/dp/B0HHGGLR2P" data-store="ca">Amazon.ca</a>
-          <a href="https://www.amazon.co.uk/dp/B0HHGGLR2P" data-store="uk">Amazon.co.uk</a>
-          <a href="https://www.amazon.ie/dp/B0HHGGLR2P" data-store="ie" hidden>Amazon.ie</a>
-          <a href="https://www.amazon.de/dp/B0HHGGLR2P" data-store="de">Amazon.de</a>
-          <a href="https://www.amazon.fr/dp/B0HHGGLR2P" data-store="fr" hidden>Amazon.fr</a>
-          <a href="https://www.amazon.es/dp/B0HHGGLR2P" data-store="es" hidden>Amazon.es</a>
-          <a href="https://www.amazon.it/dp/B0HHGGLR2P" data-store="it" hidden>Amazon.it</a>
-          <a href="https://www.amazon.nl/dp/B0HHGGLR2P" data-store="nl" hidden>Amazon.nl</a>
-          <a href="https://www.amazon.com.be/dp/B0HHGGLR2P" data-store="be" hidden>Amazon.com.be</a>
-          <a href="https://www.amazon.pl/dp/B0HHGGLR2P" data-store="pl" hidden>Amazon.pl</a>
-          <a href="https://www.amazon.se/dp/B0HHGGLR2P" data-store="se" hidden>Amazon.se</a>
-          <a href="https://www.amazon.com.au/dp/B0HHGGLR2P" data-store="au" hidden>Amazon.com.au</a>
-          <a href="https://www.amazon.co.jp/dp/B0HHGGLR2P" data-store="jp" hidden>Amazon.co.jp</a>
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <div class="card book" id="queens-volume-2">
-    <img class="cover" src="/books/queens-volume-2.jpg" alt="Cover of Queens Puzzle Book, Volume 2">
-    <div class="book-body" data-amazon>
-      <h3 class="book-title">Queens Puzzle Book, Volume 2</h3>
-      <p class="book-meta">150 puzzles &middot; Easy to hard &middot; 5×5 to 12×12 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
-      <div class="book-buy">
-        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HLL2Q57Z">View on Amazon</a>
-        <a class="btn alt" href="/puzzles/queens/sample-queens-volume-2.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
-        <span class="book-stores">Other stores:
-          <a href="https://www.amazon.com/dp/B0HLL2Q57Z" data-store="us" hidden>Amazon.com</a>
-          <a href="https://www.amazon.ca/dp/B0HLL2Q57Z" data-store="ca">Amazon.ca</a>
-          <a href="https://www.amazon.co.uk/dp/B0HLL2Q57Z" data-store="uk">Amazon.co.uk</a>
-          <a href="https://www.amazon.ie/dp/B0HLL2Q57Z" data-store="ie" hidden>Amazon.ie</a>
-          <a href="https://www.amazon.de/dp/B0HLL2Q57Z" data-store="de">Amazon.de</a>
-          <a href="https://www.amazon.fr/dp/B0HLL2Q57Z" data-store="fr" hidden>Amazon.fr</a>
-          <a href="https://www.amazon.es/dp/B0HLL2Q57Z" data-store="es" hidden>Amazon.es</a>
-          <a href="https://www.amazon.it/dp/B0HLL2Q57Z" data-store="it" hidden>Amazon.it</a>
-          <a href="https://www.amazon.nl/dp/B0HLL2Q57Z" data-store="nl" hidden>Amazon.nl</a>
-          <a href="https://www.amazon.com.be/dp/B0HLL2Q57Z" data-store="be" hidden>Amazon.com.be</a>
-          <a href="https://www.amazon.pl/dp/B0HLL2Q57Z" data-store="pl" hidden>Amazon.pl</a>
-          <a href="https://www.amazon.se/dp/B0HLL2Q57Z" data-store="se" hidden>Amazon.se</a>
-          <a href="https://www.amazon.com.au/dp/B0HLL2Q57Z" data-store="au" hidden>Amazon.com.au</a>
-          <a href="https://www.amazon.co.jp/dp/B0HLL2Q57Z" data-store="jp" hidden>Amazon.co.jp</a>
         </span>
       </div>
     </div>
@@ -233,33 +201,33 @@
   </section>
   
 
-  <section aria-labelledby="sudoku">
-  <h2 id="sudoku">Sudoku puzzle books</h2>
-  <p class="rules"><a href="/guides/sudoku/">How to play Sudoku</a></p>
+  <section aria-labelledby="futoshiki">
+  <h2 id="futoshiki">Futoshiki puzzle books</h2>
+  <p class="rules"><a href="/guides/futoshiki/">How to play Futoshiki</a></p>
   <div class="book-grid">
-  <div class="card book" id="sudoku-volume-1">
-    <img class="cover" src="/books/sudoku-volume-1.jpg" alt="Cover of Sudoku Puzzle Book, Volume 1">
+  <div class="card book" id="futoshiki-volume-1">
+    <img class="cover" src="/books/futoshiki-volume-1.jpg" alt="Cover of Futoshiki Puzzle Book, Volume 1">
     <div class="book-body" data-amazon>
-      <h3 class="book-title">Sudoku Puzzle Book, Volume 1</h3>
-      <p class="book-meta">144 puzzles &middot; Easy to hard &middot; 9×9 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
+      <h3 class="book-title">Futoshiki Puzzle Book, Volume 1</h3>
+      <p class="book-meta">150 puzzles &middot; Easy to hard &middot; 4×4 to 9×9 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
       <div class="book-buy">
-        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HLBRNNGW">View on Amazon</a>
-        <a class="btn alt" href="/puzzles/sudoku/sample-sudoku-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
+        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HLXSCMFH">View on Amazon</a>
+        <a class="btn alt" href="/puzzles/futoshiki/sample-futoshiki-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
         <span class="book-stores">Other stores:
-          <a href="https://www.amazon.com/dp/B0HLBRNNGW" data-store="us" hidden>Amazon.com</a>
-          <a href="https://www.amazon.ca/dp/B0HLBRNNGW" data-store="ca">Amazon.ca</a>
-          <a href="https://www.amazon.co.uk/dp/B0HLBRNNGW" data-store="uk">Amazon.co.uk</a>
-          <a href="https://www.amazon.ie/dp/B0HLBRNNGW" data-store="ie" hidden>Amazon.ie</a>
-          <a href="https://www.amazon.de/dp/B0HLBRNNGW" data-store="de">Amazon.de</a>
-          <a href="https://www.amazon.fr/dp/B0HLBRNNGW" data-store="fr" hidden>Amazon.fr</a>
-          <a href="https://www.amazon.es/dp/B0HLBRNNGW" data-store="es" hidden>Amazon.es</a>
-          <a href="https://www.amazon.it/dp/B0HLBRNNGW" data-store="it" hidden>Amazon.it</a>
-          <a href="https://www.amazon.nl/dp/B0HLBRNNGW" data-store="nl" hidden>Amazon.nl</a>
-          <a href="https://www.amazon.com.be/dp/B0HLBRNNGW" data-store="be" hidden>Amazon.com.be</a>
-          <a href="https://www.amazon.pl/dp/B0HLBRNNGW" data-store="pl" hidden>Amazon.pl</a>
-          <a href="https://www.amazon.se/dp/B0HLBRNNGW" data-store="se" hidden>Amazon.se</a>
-          <a href="https://www.amazon.com.au/dp/B0HLBRNNGW" data-store="au" hidden>Amazon.com.au</a>
-          <a href="https://www.amazon.co.jp/dp/B0HLBRNNGW" data-store="jp" hidden>Amazon.co.jp</a>
+          <a href="https://www.amazon.com/dp/B0HLXSCMFH" data-store="us" hidden>Amazon.com</a>
+          <a href="https://www.amazon.ca/dp/B0HLXSCMFH" data-store="ca">Amazon.ca</a>
+          <a href="https://www.amazon.co.uk/dp/B0HLXSCMFH" data-store="uk">Amazon.co.uk</a>
+          <a href="https://www.amazon.ie/dp/B0HLXSCMFH" data-store="ie" hidden>Amazon.ie</a>
+          <a href="https://www.amazon.de/dp/B0HLXSCMFH" data-store="de">Amazon.de</a>
+          <a href="https://www.amazon.fr/dp/B0HLXSCMFH" data-store="fr" hidden>Amazon.fr</a>
+          <a href="https://www.amazon.es/dp/B0HLXSCMFH" data-store="es" hidden>Amazon.es</a>
+          <a href="https://www.amazon.it/dp/B0HLXSCMFH" data-store="it" hidden>Amazon.it</a>
+          <a href="https://www.amazon.nl/dp/B0HLXSCMFH" data-store="nl" hidden>Amazon.nl</a>
+          <a href="https://www.amazon.com.be/dp/B0HLXSCMFH" data-store="be" hidden>Amazon.com.be</a>
+          <a href="https://www.amazon.pl/dp/B0HLXSCMFH" data-store="pl" hidden>Amazon.pl</a>
+          <a href="https://www.amazon.se/dp/B0HLXSCMFH" data-store="se" hidden>Amazon.se</a>
+          <a href="https://www.amazon.com.au/dp/B0HLXSCMFH" data-store="au" hidden>Amazon.com.au</a>
+          <a href="https://www.amazon.co.jp/dp/B0HLXSCMFH" data-store="jp" hidden>Amazon.co.jp</a>
         </span>
       </div>
     </div>
@@ -333,33 +301,33 @@
   </section>
   
 
-  <section aria-labelledby="futoshiki">
-  <h2 id="futoshiki">Futoshiki puzzle books</h2>
-  <p class="rules"><a href="/guides/futoshiki/">How to play Futoshiki</a></p>
+  <section aria-labelledby="kakuro">
+  <h2 id="kakuro">Kakuro (Cross Sums) puzzle books</h2>
+  <p class="rules"><a href="/guides/kakuro/">How to play Kakuro</a></p>
   <div class="book-grid">
-  <div class="card book" id="futoshiki-volume-1">
-    <img class="cover" src="/books/futoshiki-volume-1.jpg" alt="Cover of Futoshiki Puzzle Book, Volume 1">
+  <div class="card book" id="kakuro-volume-1">
+    <img class="cover" src="/books/kakuro-volume-1.jpg" alt="Cover of Kakuro Puzzle Book, Volume 1">
     <div class="book-body" data-amazon>
-      <h3 class="book-title">Futoshiki Puzzle Book, Volume 1</h3>
-      <p class="book-meta">150 puzzles &middot; Easy to hard &middot; 4×4 to 9×9 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
+      <h3 class="book-title">Kakuro Puzzle Book, Volume 1</h3>
+      <p class="book-meta">150 puzzles &middot; Easy to hard &middot; 5×5 to 9×9 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
       <div class="book-buy">
-        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HLXSCMFH">View on Amazon</a>
-        <a class="btn alt" href="/puzzles/futoshiki/sample-futoshiki-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
+        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HPZ9W9KS">View on Amazon</a>
+        <a class="btn alt" href="/puzzles/kakuro/sample-kakuro-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
         <span class="book-stores">Other stores:
-          <a href="https://www.amazon.com/dp/B0HLXSCMFH" data-store="us" hidden>Amazon.com</a>
-          <a href="https://www.amazon.ca/dp/B0HLXSCMFH" data-store="ca">Amazon.ca</a>
-          <a href="https://www.amazon.co.uk/dp/B0HLXSCMFH" data-store="uk">Amazon.co.uk</a>
-          <a href="https://www.amazon.ie/dp/B0HLXSCMFH" data-store="ie" hidden>Amazon.ie</a>
-          <a href="https://www.amazon.de/dp/B0HLXSCMFH" data-store="de">Amazon.de</a>
-          <a href="https://www.amazon.fr/dp/B0HLXSCMFH" data-store="fr" hidden>Amazon.fr</a>
-          <a href="https://www.amazon.es/dp/B0HLXSCMFH" data-store="es" hidden>Amazon.es</a>
-          <a href="https://www.amazon.it/dp/B0HLXSCMFH" data-store="it" hidden>Amazon.it</a>
-          <a href="https://www.amazon.nl/dp/B0HLXSCMFH" data-store="nl" hidden>Amazon.nl</a>
-          <a href="https://www.amazon.com.be/dp/B0HLXSCMFH" data-store="be" hidden>Amazon.com.be</a>
-          <a href="https://www.amazon.pl/dp/B0HLXSCMFH" data-store="pl" hidden>Amazon.pl</a>
-          <a href="https://www.amazon.se/dp/B0HLXSCMFH" data-store="se" hidden>Amazon.se</a>
-          <a href="https://www.amazon.com.au/dp/B0HLXSCMFH" data-store="au" hidden>Amazon.com.au</a>
-          <a href="https://www.amazon.co.jp/dp/B0HLXSCMFH" data-store="jp" hidden>Amazon.co.jp</a>
+          <a href="https://www.amazon.com/dp/B0HPZ9W9KS" data-store="us" hidden>Amazon.com</a>
+          <a href="https://www.amazon.ca/dp/B0HPZ9W9KS" data-store="ca">Amazon.ca</a>
+          <a href="https://www.amazon.co.uk/dp/B0HPZ9W9KS" data-store="uk">Amazon.co.uk</a>
+          <a href="https://www.amazon.ie/dp/B0HPZ9W9KS" data-store="ie" hidden>Amazon.ie</a>
+          <a href="https://www.amazon.de/dp/B0HPZ9W9KS" data-store="de">Amazon.de</a>
+          <a href="https://www.amazon.fr/dp/B0HPZ9W9KS" data-store="fr" hidden>Amazon.fr</a>
+          <a href="https://www.amazon.es/dp/B0HPZ9W9KS" data-store="es" hidden>Amazon.es</a>
+          <a href="https://www.amazon.it/dp/B0HPZ9W9KS" data-store="it" hidden>Amazon.it</a>
+          <a href="https://www.amazon.nl/dp/B0HPZ9W9KS" data-store="nl" hidden>Amazon.nl</a>
+          <a href="https://www.amazon.com.be/dp/B0HPZ9W9KS" data-store="be" hidden>Amazon.com.be</a>
+          <a href="https://www.amazon.pl/dp/B0HPZ9W9KS" data-store="pl" hidden>Amazon.pl</a>
+          <a href="https://www.amazon.se/dp/B0HPZ9W9KS" data-store="se" hidden>Amazon.se</a>
+          <a href="https://www.amazon.com.au/dp/B0HPZ9W9KS" data-store="au" hidden>Amazon.com.au</a>
+          <a href="https://www.amazon.co.jp/dp/B0HPZ9W9KS" data-store="jp" hidden>Amazon.co.jp</a>
         </span>
       </div>
     </div>
@@ -396,6 +364,70 @@
           <a href="https://www.amazon.se/dp/B0HJH5C41F" data-store="se" hidden>Amazon.se</a>
           <a href="https://www.amazon.com.au/dp/B0HJH5C41F" data-store="au" hidden>Amazon.com.au</a>
           <a href="https://www.amazon.co.jp/dp/B0HJH5C41F" data-store="jp" hidden>Amazon.co.jp</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  </section>
+  
+
+  <section aria-labelledby="queens">
+  <h2 id="queens">Queens puzzle books</h2>
+  <p class="rules"><a href="/guides/queens/">How to play Queens</a></p>
+  <div class="book-grid">
+  <div class="card book" id="queens-volume-1">
+    <img class="cover" src="/books/queens-volume-1.jpg" alt="Cover of Queens Puzzle Book, Volume 1">
+    <div class="book-body" data-amazon>
+      <h3 class="book-title">Queens Puzzle Book, Volume 1</h3>
+      <p class="book-meta">275 puzzles &middot; Easy to hard &middot; 5×5 to 12×12 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
+      <div class="book-buy">
+        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HHGGLR2P">View on Amazon</a>
+        <a class="btn alt" href="/puzzles/queens/sample-queens-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
+        <span class="book-stores">Other stores:
+          <a href="https://www.amazon.com/dp/B0HHGGLR2P" data-store="us" hidden>Amazon.com</a>
+          <a href="https://www.amazon.ca/dp/B0HHGGLR2P" data-store="ca">Amazon.ca</a>
+          <a href="https://www.amazon.co.uk/dp/B0HHGGLR2P" data-store="uk">Amazon.co.uk</a>
+          <a href="https://www.amazon.ie/dp/B0HHGGLR2P" data-store="ie" hidden>Amazon.ie</a>
+          <a href="https://www.amazon.de/dp/B0HHGGLR2P" data-store="de">Amazon.de</a>
+          <a href="https://www.amazon.fr/dp/B0HHGGLR2P" data-store="fr" hidden>Amazon.fr</a>
+          <a href="https://www.amazon.es/dp/B0HHGGLR2P" data-store="es" hidden>Amazon.es</a>
+          <a href="https://www.amazon.it/dp/B0HHGGLR2P" data-store="it" hidden>Amazon.it</a>
+          <a href="https://www.amazon.nl/dp/B0HHGGLR2P" data-store="nl" hidden>Amazon.nl</a>
+          <a href="https://www.amazon.com.be/dp/B0HHGGLR2P" data-store="be" hidden>Amazon.com.be</a>
+          <a href="https://www.amazon.pl/dp/B0HHGGLR2P" data-store="pl" hidden>Amazon.pl</a>
+          <a href="https://www.amazon.se/dp/B0HHGGLR2P" data-store="se" hidden>Amazon.se</a>
+          <a href="https://www.amazon.com.au/dp/B0HHGGLR2P" data-store="au" hidden>Amazon.com.au</a>
+          <a href="https://www.amazon.co.jp/dp/B0HHGGLR2P" data-store="jp" hidden>Amazon.co.jp</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card book" id="queens-volume-2">
+    <img class="cover" src="/books/queens-volume-2.jpg" alt="Cover of Queens Puzzle Book, Volume 2">
+    <div class="book-body" data-amazon>
+      <h3 class="book-title">Queens Puzzle Book, Volume 2</h3>
+      <p class="book-meta">150 puzzles &middot; Easy to hard &middot; 5×5 to 12×12 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
+      <div class="book-buy">
+        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HLL2Q57Z">View on Amazon</a>
+        <a class="btn alt" href="/puzzles/queens/sample-queens-volume-2.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
+        <span class="book-stores">Other stores:
+          <a href="https://www.amazon.com/dp/B0HLL2Q57Z" data-store="us" hidden>Amazon.com</a>
+          <a href="https://www.amazon.ca/dp/B0HLL2Q57Z" data-store="ca">Amazon.ca</a>
+          <a href="https://www.amazon.co.uk/dp/B0HLL2Q57Z" data-store="uk">Amazon.co.uk</a>
+          <a href="https://www.amazon.ie/dp/B0HLL2Q57Z" data-store="ie" hidden>Amazon.ie</a>
+          <a href="https://www.amazon.de/dp/B0HLL2Q57Z" data-store="de">Amazon.de</a>
+          <a href="https://www.amazon.fr/dp/B0HLL2Q57Z" data-store="fr" hidden>Amazon.fr</a>
+          <a href="https://www.amazon.es/dp/B0HLL2Q57Z" data-store="es" hidden>Amazon.es</a>
+          <a href="https://www.amazon.it/dp/B0HLL2Q57Z" data-store="it" hidden>Amazon.it</a>
+          <a href="https://www.amazon.nl/dp/B0HLL2Q57Z" data-store="nl" hidden>Amazon.nl</a>
+          <a href="https://www.amazon.com.be/dp/B0HLL2Q57Z" data-store="be" hidden>Amazon.com.be</a>
+          <a href="https://www.amazon.pl/dp/B0HLL2Q57Z" data-store="pl" hidden>Amazon.pl</a>
+          <a href="https://www.amazon.se/dp/B0HLL2Q57Z" data-store="se" hidden>Amazon.se</a>
+          <a href="https://www.amazon.com.au/dp/B0HLL2Q57Z" data-store="au" hidden>Amazon.com.au</a>
+          <a href="https://www.amazon.co.jp/dp/B0HLL2Q57Z" data-store="jp" hidden>Amazon.co.jp</a>
         </span>
       </div>
     </div>
@@ -477,33 +509,33 @@
   </section>
   
 
-  <section aria-labelledby="kakuro">
-  <h2 id="kakuro">Kakuro (Cross Sums) puzzle books</h2>
-  <p class="rules"><a href="/guides/kakuro/">How to play Kakuro</a></p>
+  <section aria-labelledby="sudoku">
+  <h2 id="sudoku">Sudoku puzzle books</h2>
+  <p class="rules"><a href="/guides/sudoku/">How to play Sudoku</a></p>
   <div class="book-grid">
-  <div class="card book" id="kakuro-volume-1">
-    <img class="cover" src="/books/kakuro-volume-1.jpg" alt="Cover of Kakuro Puzzle Book, Volume 1">
+  <div class="card book" id="sudoku-volume-1">
+    <img class="cover" src="/books/sudoku-volume-1.jpg" alt="Cover of Sudoku Puzzle Book, Volume 1">
     <div class="book-body" data-amazon>
-      <h3 class="book-title">Kakuro Puzzle Book, Volume 1</h3>
-      <p class="book-meta">150 puzzles &middot; Easy to hard &middot; 5×5 to 9×9 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
+      <h3 class="book-title">Sudoku Puzzle Book, Volume 1</h3>
+      <p class="book-meta">144 puzzles &middot; Easy to hard &middot; 9×9 &middot; <span class="nowrap">Pocket size, 4 × 6 in</span></p>
       <div class="book-buy">
-        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HPZ9W9KS">View on Amazon</a>
-        <a class="btn alt" href="/puzzles/kakuro/sample-kakuro-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
+        <a class="btn js-amazon" href="https://www.amazon.com/dp/B0HLBRNNGW">View on Amazon</a>
+        <a class="btn alt" href="/puzzles/sudoku/sample-sudoku-volume-1.pdf" target="_blank" rel="noopener">Try a sample puzzle</a>
         <span class="book-stores">Other stores:
-          <a href="https://www.amazon.com/dp/B0HPZ9W9KS" data-store="us" hidden>Amazon.com</a>
-          <a href="https://www.amazon.ca/dp/B0HPZ9W9KS" data-store="ca">Amazon.ca</a>
-          <a href="https://www.amazon.co.uk/dp/B0HPZ9W9KS" data-store="uk">Amazon.co.uk</a>
-          <a href="https://www.amazon.ie/dp/B0HPZ9W9KS" data-store="ie" hidden>Amazon.ie</a>
-          <a href="https://www.amazon.de/dp/B0HPZ9W9KS" data-store="de">Amazon.de</a>
-          <a href="https://www.amazon.fr/dp/B0HPZ9W9KS" data-store="fr" hidden>Amazon.fr</a>
-          <a href="https://www.amazon.es/dp/B0HPZ9W9KS" data-store="es" hidden>Amazon.es</a>
-          <a href="https://www.amazon.it/dp/B0HPZ9W9KS" data-store="it" hidden>Amazon.it</a>
-          <a href="https://www.amazon.nl/dp/B0HPZ9W9KS" data-store="nl" hidden>Amazon.nl</a>
-          <a href="https://www.amazon.com.be/dp/B0HPZ9W9KS" data-store="be" hidden>Amazon.com.be</a>
-          <a href="https://www.amazon.pl/dp/B0HPZ9W9KS" data-store="pl" hidden>Amazon.pl</a>
-          <a href="https://www.amazon.se/dp/B0HPZ9W9KS" data-store="se" hidden>Amazon.se</a>
-          <a href="https://www.amazon.com.au/dp/B0HPZ9W9KS" data-store="au" hidden>Amazon.com.au</a>
-          <a href="https://www.amazon.co.jp/dp/B0HPZ9W9KS" data-store="jp" hidden>Amazon.co.jp</a>
+          <a href="https://www.amazon.com/dp/B0HLBRNNGW" data-store="us" hidden>Amazon.com</a>
+          <a href="https://www.amazon.ca/dp/B0HLBRNNGW" data-store="ca">Amazon.ca</a>
+          <a href="https://www.amazon.co.uk/dp/B0HLBRNNGW" data-store="uk">Amazon.co.uk</a>
+          <a href="https://www.amazon.ie/dp/B0HLBRNNGW" data-store="ie" hidden>Amazon.ie</a>
+          <a href="https://www.amazon.de/dp/B0HLBRNNGW" data-store="de">Amazon.de</a>
+          <a href="https://www.amazon.fr/dp/B0HLBRNNGW" data-store="fr" hidden>Amazon.fr</a>
+          <a href="https://www.amazon.es/dp/B0HLBRNNGW" data-store="es" hidden>Amazon.es</a>
+          <a href="https://www.amazon.it/dp/B0HLBRNNGW" data-store="it" hidden>Amazon.it</a>
+          <a href="https://www.amazon.nl/dp/B0HLBRNNGW" data-store="nl" hidden>Amazon.nl</a>
+          <a href="https://www.amazon.com.be/dp/B0HLBRNNGW" data-store="be" hidden>Amazon.com.be</a>
+          <a href="https://www.amazon.pl/dp/B0HLBRNNGW" data-store="pl" hidden>Amazon.pl</a>
+          <a href="https://www.amazon.se/dp/B0HLBRNNGW" data-store="se" hidden>Amazon.se</a>
+          <a href="https://www.amazon.com.au/dp/B0HLBRNNGW" data-store="au" hidden>Amazon.com.au</a>
+          <a href="https://www.amazon.co.jp/dp/B0HLBRNNGW" data-store="jp" hidden>Amazon.co.jp</a>
         </span>
       </div>
     </div>
@@ -514,31 +546,6 @@
   
   
 </div></main>
-<script>
-// The tabs show one game's books and hide the rest, without scrolling.
-// Without JavaScript they are plain links that jump to the game.
-(() => {
-  const tabs = [...document.querySelectorAll("[data-game]")];
-  const sections = [...document.querySelectorAll("section[aria-labelledby]")];
-  const row = document.querySelector(".game-tabs");
-  if (!row) return;
-  function show(game, scroll) {
-    if (!sections.some(s => s.getAttribute("aria-labelledby") === game)) game = "all";
-    sections.forEach(s => s.hidden = game !== "all" && s.getAttribute("aria-labelledby") !== game);
-    tabs.forEach(t => t.setAttribute("aria-current", t.dataset.game === game));
-    const active = tabs.find(t => t.dataset.game === game);
-    if (scroll) row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
-    history.replaceState(null, "", game === "all" ? location.pathname : "#" + game);
-  }
-  tabs.forEach(t => t.addEventListener("click", e => { e.preventDefault(); show(t.dataset.game, false); }));
-  // Fade the right edge while more tabs are hidden there.
-  const fade = () => row.classList.toggle("more", row.scrollLeft + row.clientWidth < row.scrollWidth - 2);
-  row.addEventListener("scroll", fade);
-  addEventListener("resize", fade);
-  show(location.hash.slice(1), true);
-  fade();
-})();
-</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -784,7 +791,7 @@
 
 
 <footer class="site"><div class="wrap">
-  <a href="/about/">About</a> &middot; Updated December 9, 2026
+  <a href="/about/">About</a> &middot; Updated December 22, 2026
 </div></footer>
 </body>
 </html>

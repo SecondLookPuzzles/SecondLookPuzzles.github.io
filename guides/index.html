@@ -50,35 +50,55 @@
 </div></header>
 
 <main><div class="wrap">
-  <h1>How to Solve Logic Puzzles: Beginner Guides</h1>
-  <p class="lead">Short, step-by-step guides. Pick a puzzle and start with the Beginner level.</p>
-
-  <nav class="toc" id="contents" aria-labelledby="toc-title">
-    <h2 id="toc-title">Jump to a puzzle</h2>
-    <ul>
-      <li><a href="#queens">Queens Puzzle Guides</a></li>
-      <li><a href="#binairo">Binairo (Takuzu) Puzzle Guides</a></li>
-      <li><a href="#sudoku">Sudoku Puzzle Guides</a></li>
-      <li><a href="#hashi">Hashi (Bridges) Puzzle Guides</a></li>
-      <li><a href="#futoshiki">Futoshiki Puzzle Guides</a></li>
-      <li><a href="#minesweeper">Minesweeper Puzzle Guides</a></li>
-      <li><a href="#shikaku">Shikaku Puzzle Guides</a></li>
-      <li><a href="#slitherlink">Slitherlink Puzzle Guides</a></li>
-      <li><a href="#kakuro">Kakuro (Cross Sums) Puzzle Guides</a></li>
-    </ul>
+  <h1 class="visually-hidden">How to Solve Logic Puzzles: Beginner Guides</h1>
+  <nav class="toc filter" aria-labelledby="toc-title">
+    <h2 id="toc-title">Show guides for</h2>
+    <details open>
+      <summary>Show guides for: <span>All</span></summary>
+      <ul>
+        <li><a href="#all" data-game="all">All</a></li>
+        <li><a href="#binairo" data-game="binairo">Binairo (Takuzu)</a></li>
+        <li><a href="#futoshiki" data-game="futoshiki">Futoshiki</a></li>
+        <li><a href="#hashi" data-game="hashi">Hashi (Bridges)</a></li>
+        <li><a href="#kakuro" data-game="kakuro">Kakuro (Cross Sums)</a></li>
+        <li><a href="#minesweeper" data-game="minesweeper">Minesweeper</a></li>
+        <li><a href="#queens" data-game="queens">Queens</a></li>
+        <li><a href="#shikaku" data-game="shikaku">Shikaku</a></li>
+        <li><a href="#slitherlink" data-game="slitherlink">Slitherlink</a></li>
+        <li><a href="#sudoku" data-game="sudoku">Sudoku</a></li>
+      </ul>
+    </details>
   </nav>
-  
-  <h2 id="queens"><a href="/guides/queens/">Queens Puzzle Guides</a></h2>
-  <div class="cards">
-    <div class="card"><span class="tag">Beginner</span>
-      <h3><a href="/guides/queens/how-to-solve-queens/">How to Solve Queens Puzzles: Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a practice puzzle. Start here.</p></div>
+  <script>
+  // Picking a game shows only its section, without scrolling.
+  // Without JavaScript the list stays open and its links jump to the game.
+  (() => {
+    const box = document.querySelector(".filter details");
+    const picked = box.querySelector("summary span");
+    const links = [...box.querySelectorAll("[data-game]")];
+    const phone = matchMedia("(max-width: 640px)"); // same width as in style.css
+    const fold = () => { box.open = !phone.matches; };
+    fold();
+    phone.addEventListener("change", fold);
+    function show(game) {
+      const sections = [...document.querySelectorAll("section[aria-labelledby]")];
+      if (!sections.some(s => s.getAttribute("aria-labelledby") === game)) game = "all";
+      sections.forEach(s => s.hidden = game !== "all" && s.getAttribute("aria-labelledby") !== game);
+      links.forEach(a => a.setAttribute("aria-current", a.dataset.game === game));
+      picked.textContent = links.find(a => a.dataset.game === game).textContent;
+      history.replaceState(null, "", game === "all" ? location.pathname : "#" + game);
+    }
+    links.forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      show(a.dataset.game);
+      if (phone.matches) { fold(); box.querySelector("summary").focus(); }
+    }));
+    addEventListener("DOMContentLoaded", () => show(location.hash.slice(1)));
+  })();
+  </script>
 
-    <div class="card"><span class="tag">Intermediate</span>
-      <h3><a href="/guides/queens/queens-patterns/">Queens Patterns: Common Region Shapes at a Glance</a></h3><p>Common region shapes, one picture each.</p></div>
-
-  </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
   
+  <section aria-labelledby="binairo">
   <h2 id="binairo"><a href="/guides/binairo/">Binairo (Takuzu) Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
@@ -88,16 +108,18 @@
       <h3><a href="/guides/binairo/binairo-patterns/">Binairo Patterns: Common Rows at a Glance</a></h3><p>Common rows, one picture each.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
-  <h2 id="sudoku"><a href="/guides/sudoku/">Sudoku Puzzle Guides</a></h2>
+  <section aria-labelledby="futoshiki">
+  <h2 id="futoshiki"><a href="/guides/futoshiki/">Futoshiki Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
-      <h3><a href="/guides/sudoku/how-to-solve-sudoku/">How to Solve Sudoku Puzzles: Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a 9×9 practice puzzle. Start here.</p></div>
+      <h3><a href="/guides/futoshiki/how-to-solve-futoshiki/">How to Solve Futoshiki (More or Less): Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a practice puzzle. Start here.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
+  <section aria-labelledby="hashi">
   <h2 id="hashi"><a href="/guides/hashi/">Hashi (Bridges) Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
@@ -107,16 +129,21 @@
       <h3><a href="/guides/hashi/hashi-patterns/">Hashi Patterns: Common Islands at a Glance</a></h3><p>Common islands, one picture each.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
-  <h2 id="futoshiki"><a href="/guides/futoshiki/">Futoshiki Puzzle Guides</a></h2>
+  <section aria-labelledby="kakuro">
+  <h2 id="kakuro"><a href="/guides/kakuro/">Kakuro (Cross Sums) Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
-      <h3><a href="/guides/futoshiki/how-to-solve-futoshiki/">How to Solve Futoshiki (More or Less): Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a practice puzzle. Start here.</p></div>
+      <h3><a href="/guides/kakuro/how-to-solve-kakuro/">How to Solve Kakuro (Cross Sums) Puzzles: Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a practice puzzle. Start here.</p></div>
+
+    <div class="card"><span class="tag">Intermediate</span>
+      <h3><a href="/guides/kakuro/kakuro-patterns/">Kakuro Combinations Chart: Sums With One Answer</a></h3><p>Sums that can be made only one way.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
+  <section aria-labelledby="minesweeper">
   <h2 id="minesweeper"><a href="/guides/minesweeper/">Minesweeper Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
@@ -129,16 +156,30 @@
       <h3><a href="/guides/minesweeper/minesweeper-patterns/">Minesweeper Patterns: 121, 1221, 212 and 2112, with Pictures</a></h3><p>The common patterns, one picture each.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
+  <section aria-labelledby="queens">
+  <h2 id="queens"><a href="/guides/queens/">Queens Puzzle Guides</a></h2>
+  <div class="cards">
+    <div class="card"><span class="tag">Beginner</span>
+      <h3><a href="/guides/queens/how-to-solve-queens/">How to Solve Queens Puzzles: Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a practice puzzle. Start here.</p></div>
+
+    <div class="card"><span class="tag">Intermediate</span>
+      <h3><a href="/guides/queens/queens-patterns/">Queens Patterns: Common Region Shapes at a Glance</a></h3><p>Common region shapes, one picture each.</p></div>
+
+  </div>
+  </section>
+  
+  <section aria-labelledby="shikaku">
   <h2 id="shikaku"><a href="/guides/shikaku/">Shikaku Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
       <h3><a href="/guides/shikaku/how-to-solve-shikaku/">How to Solve Shikaku (Divide by Box): Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a practice puzzle. Start here.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
+  <section aria-labelledby="slitherlink">
   <h2 id="slitherlink"><a href="/guides/slitherlink/">Slitherlink Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
@@ -148,24 +189,22 @@
       <h3><a href="/guides/slitherlink/slitherlink-patterns/">Slitherlink Patterns: Common Number Groups at a Glance</a></h3><p>Common number groups, one picture each.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
-  <h2 id="kakuro"><a href="/guides/kakuro/">Kakuro (Cross Sums) Puzzle Guides</a></h2>
+  <section aria-labelledby="sudoku">
+  <h2 id="sudoku"><a href="/guides/sudoku/">Sudoku Puzzle Guides</a></h2>
   <div class="cards">
     <div class="card"><span class="tag">Beginner</span>
-      <h3><a href="/guides/kakuro/how-to-solve-kakuro/">How to Solve Kakuro (Cross Sums) Puzzles: Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a practice puzzle. Start here.</p></div>
-
-    <div class="card"><span class="tag">Intermediate</span>
-      <h3><a href="/guides/kakuro/kakuro-patterns/">Kakuro Combinations Chart: Sums With One Answer</a></h3><p>Sums that can be made only one way.</p></div>
+      <h3><a href="/guides/sudoku/how-to-solve-sudoku/">How to Solve Sudoku Puzzles: Rules and Tips</a></h3><p>The rules, three core techniques, a worked example and a 9×9 practice puzzle. Start here.</p></div>
 
   </div>
-  <p class="to-top"><a href="#contents">Back to contents</a></p>
+  </section>
   
 </div></main>
 
 
 <footer class="site"><div class="wrap">
-  <a href="/about/">About</a> &middot; Updated November 2, 2026
+  <a href="/about/">About</a> &middot; Updated December 22, 2026
 </div></footer>
 </body>
 </html>
